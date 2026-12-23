@@ -16,6 +16,16 @@ jobs:
       - name: Unzip project
         run: unzip -o SaatlikHikmet-Android.zip -d project
 
+      - name: Fix line breaks
+        run: |
+          python3 - << 'EOF'
+          p = "project/app/src/main/java/com/saatlikhikmet/app/MainActivity.kt"
+          t = open(p, encoding="utf-8").read()
+          t = t.replace("}\n— ${quote.source}", r"}\n— ${quote.source}")
+          t = t.replace("}\n— ${it.source}", r"}\n— ${it.source}")
+          open(p, "w", encoding="utf-8").write(t)
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
